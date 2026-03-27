@@ -1,0 +1,63 @@
+type Account {
+  id: ID
+  type: String
+  provider: String @search(by: [hash])
+  providerAccountId: String @search(by: [hash])
+  refreshToken: String
+  expires_at: Int64
+  accessToken: String
+  token_type: String
+  refresh_token: String
+  access_token: String
+  scope: String
+  id_token: String
+  session_state: String
+  user: User @hasInverse(field: "accounts")
+}
+
+type FacebookAccount {
+  id: ID!
+  facebookId: String! @id # Unique ID from Facebook
+  accessToken: String
+  category: String
+  name: String
+  tasks: [String]
+  categoryList: [FacebookCategory] @hasInverse(field: "facebookAccount")
+  user: User @hasInverse(field: "facebookAccounts")
+}
+
+type FacebookCategory {
+  id: ID!
+  facebookId: String! @id
+  name: String
+  facebookAccount: FacebookAccount
+}
+
+type Session {
+  id: ID
+  sessionToken: String! @search(by: [hash])
+  expires: DateTime!
+  user: User @hasInverse(field: "sessions")
+  refreshToken: String @search(by: [hash])
+}
+
+type User {
+  id: ID!
+  name: String @search(by: [term])
+  email: String @search(by: [hash])
+  hashedPassword: String
+  emailVerified: DateTime
+  facebookAccounts: [FacebookAccount] @hasInverse(field: "user")
+  image: String
+  accounts: [Account] @hasInverse(field: "user")
+  sessions: [Session] @hasInverse(field: "user")
+}
+
+type VerificationToken {
+  id: ID
+  identifier: String @search(by: [hash])
+  token: String @search(by: [hash])
+  expires: DateTime
+}
+
+    # Dgraph.Authorization {"VerificationKey":"secret","Header":"X-Hubspark-Auth","Namespace":"https://dgraph.io/jwt/claims","Algo":"HS256"}

@@ -1,0 +1,19 @@
+{
+  "buildCommand": "yarn vercel-build",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+   "functions": {
+   "app/api/**/*": {
+      "maxDuration": 30
+    }
+  },
+    "routes": [
+      {
+        "src": "/api/fortis/getTransactionList",
+        "dest": "/api/fortis/getTransactionList",
+        "headers": {
+          "Cache-Control": "no-cache, no-store, must-revalidate"
+        }
+      }
+    ]
+  }
